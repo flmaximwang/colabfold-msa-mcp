@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colabfold-msa-mcp"
+version = "0.1.0"
+description = "ColabFold MSA generation and inspection library and MCP server"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Fanlin Wang", email = "flmaximwang@icloud.com" },
+]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.2.0,<2",
+    "biotite>=1.6.0",
+    "matplotlib>=3.7.2",
+    "numpy>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/flmaximwang/colabfold-msa-mcp"
+Repository = "https://github.com/flmaximwang/colabfold-msa-mcp"
+Issues = "https://github.com/flmaximwang/colabfold-msa-mcp"
+
+[project.scripts]
+colabfold-msa-mcp = "colabfold_msa_mcp.server:main"
+colabfold-msa = "colabfold_msa_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/colabfold_msa_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

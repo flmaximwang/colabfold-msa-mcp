@@ -1,3 +1,35 @@
+# Project Overview & Architecture Notes
+
+`colabfold-msa-mcp` is a standalone Python package, MCP server, and CLI for
+the ColabFold MMseqs2 public API (`https://api.colabfold.com`). The core
+library lives in `src/colabfold_msa_mcp/`:
+
+- `http.py` — stdlib `urllib` transport (`_post` preserves the exact
+  `"&".join(f"{k}={v}")` form encoding required by the API).
+- `api.py` — ticket submit/poll/download lifecycle and endpoint/mode helpers.
+- `io.py` — FASTA parsing/validation, A3M merge/inspection, sequence input
+  parsing.
+- `paired.py` / `unpaired.py` — paired and unpaired result layout.
+- `template.py` — `pdb70.m8` distribution and CIF template splitting (RCSB
+  download or local mirror).
+- `viz.py` — headless (`Agg`) sequence logo and coverage plots.
+- `pipeline.py` — `run_search`, `process_downloaded_ticket`, result dataclasses.
+- `server.py` — FastMCP server exposing the seven MSA tools.
+- `cli.py` — standalone `colabfold-msa` CLI.
+
+Key rules:
+
+- **MCP stdio stdout cleanliness**: Never write to `sys.stdout` during import
+  or tool execution in library/server code. All progress and diagnostics MUST
+  go to `sys.stderr`; MCP stdio transport reserves `stdout` strictly for
+  JSON-RPC messages.
+- **`validate()` raises `ValueError`** (in `colabfold_msa_mcp.io`) instead of
+  calling `sys.exit`, so invalid input can never kill the MCP server. Library
+  code must never call `sys.exit`.
+- Blocking network, disk, and matplotlib work in MCP tools runs through
+  `asyncio.to_thread(...)` to keep the event loop responsive.
+- Test with `uv run pytest`.
+
 # Agent Instructions
 
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
