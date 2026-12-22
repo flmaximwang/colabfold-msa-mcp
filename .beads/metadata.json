@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "colabfold_msa_mcp",
+  "project_id": "e077c235-eff0-4d6b-9c6f-69a19ec31b69"
+}
