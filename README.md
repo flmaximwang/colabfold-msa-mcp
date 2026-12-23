@@ -425,6 +425,24 @@ uv run colabfold-msa-mcp --help
 uv run colabfold-msa --help
 ```
 
+## Acknowledgments & Citation
+
+`colabfold-msa-mcp` is an independent, unofficial MCP server and CLI client for
+the public [ColabFold](https://github.com/sokrypton/ColabFold) MMseqs2 MSA API
+(`https://api.colabfold.com`). The MSA coverage plotting logic (`viz.py`) and
+MMseqs2 / paired-MSA conventions are adapted from ColabFold (MIT License).
+
+If you use results generated through the ColabFold MMseqs2 API in academic work,
+please cite ColabFold and MMseqs2:
+
+- Mirdita, M., Schütze, K., Moriwaki, Y., Heo, L., Ovchinnikov, S., &
+  Steinegger, M. (2022). ColabFold: making protein folding accessible to all.
+  *Nature Methods*, 19(6), 679–682. https://doi.org/10.1038/s41592-022-01488-1
+- Steinegger, M., & Söding, J. (2017). MMseqs2 enables sensitive protein
+  sequence searching for the analysis of massive data sets. *Nature
+  Biotechnology*, 35(11), 1026–1028. https://doi.org/10.1038/nbt.3988
+
 ## License
 
-MIT © 2026 Fanlin Wang. See [LICENSE](LICENSE).
+MIT © 2026 Fanlin Wang. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for
+third-party ColabFold attribution.
